@@ -169,7 +169,6 @@ matched case-sensitively."
 (defcustom marginalia-command-categories
   `((,#'imenu . imenu)
     (,#'recentf-open . file)
-    (,#'remove-hook . function)
     (,#'where-is . command))
   "Associate commands with a completion category.
 The value of `this-command' is used as key for the lookup."
@@ -1229,9 +1228,9 @@ These annotations are skipped for remote paths."
   "Return original category reported by completion metadata."
   ;; Bypass our `marginalia--completion-metadata-get' advice.
   (when-let* ((cat (marginalia--orig-completion-metadata-get marginalia--metadata 'category)))
-    ;; Ignore `symbol-help' category in order to ensure that the categories are
-    ;; refined to our categories function and variable.
-    (and (not (eq cat 'symbol-help)) cat)))
+    ;; Ignore some categories in order to ensure that the categories
+    ;; are refined to our categories function and variable.
+    (and (not (memq cat '(symbol-help remove-hook))) cat)))
 
 (defun marginalia-classify-symbol ()
   "Determine if currently completing symbols."
